@@ -1,0 +1,15 @@
+{
+  "name": "2lab-skills",
+  "owner": {
+    "name": "2lab.ai",
+    "url": "https://github.com/2lab-ai"
+  },
+  "description": "Skills for coding agents from 2lab.ai",
+  "plugins": [
+    {
+      "name": "2lab",
+      "source": "./plugins/2lab",
+      "description": "Handoffs, redeploys, plan interviews, visual taste and pixel-art motion"
+    }
+  ]
+}

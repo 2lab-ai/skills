@@ -1,0 +1,18 @@
+{
+  "name": "2lab",
+  "description": "Handoffs, redeploys, plan interviews, visual taste and pixel-art motion",
+  "author": {
+    "name": "2lab.ai",
+    "url": "https://github.com/2lab-ai"
+  },
+  "homepage": "https://github.com/2lab-ai/skills",
+  "repository": "https://github.com/2lab-ai/skills",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "handoff",
+    "redeploy",
+    "pixel-art",
+    "design"
+  ]
+}

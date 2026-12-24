@@ -15,17 +15,17 @@ timeline.md
 .claude/
 
 # recordings are yours: they stay on your machine
-fish-tts/voices/
-fish-tts/output/
-cohere-stt/output/
+obsoleted/fish-tts/voices/
+obsoleted/fish-tts/output/
+obsoleted/cohere-stt/output/
 
 # video-gen — all intermediate/generated files
-video-gen/video-config.json
-video-gen/public/render-config.json
-video-gen/public/tts-metadata.json
-video-gen/public/tts
-video-gen/public/media
-video-gen/out
-video-gen/configs/
+obsoleted/video-gen/video-config.json
+obsoleted/video-gen/public/render-config.json
+obsoleted/video-gen/public/tts-metadata.json
+obsoleted/video-gen/public/tts
+obsoleted/video-gen/public/media
+obsoleted/video-gen/out
+obsoleted/video-gen/configs/
 
 .worktrees/
