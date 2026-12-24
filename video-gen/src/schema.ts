@@ -13,7 +13,7 @@ const SceneConfigSchema = z.object({
   type: SceneTypeSchema,
   narration: z.string().min(1),
   durationInSeconds: z.number().positive().optional(),
-  data: z.record(z.unknown()),
+  data: z.record(z.string(), z.unknown()),
   style: StyleSchema,
 });
 

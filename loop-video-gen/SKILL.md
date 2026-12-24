@@ -30,7 +30,7 @@ to the first, camera pans right→left at constant speed.
 
 ## Environment
 
-- Remotion 4.0.261 + react 18. If `../video-gen` is installed, reuse its modules (same version):
+- Remotion 4.0.551 + react 18. If `../video-gen` is installed, reuse its modules (same version):
   `ln -s ../video-gen/node_modules node_modules`. Otherwise run `npm install` here.
   `node_modules` is not in the repository.
 - Renderer: chromium at `/usr/bin/chromium-browser`, ffmpeg at `~/.local/bin/ffmpeg`.
