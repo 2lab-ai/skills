@@ -32,7 +32,11 @@ def get_transcript_api(video_id: str, lang: str = None) -> dict:
 
     try:
         ytt_api = YouTubeTranscriptApi()
-        transcript_list = ytt_api.list_transcripts(video_id)
+        # youtube-transcript-api 1.x: instance .list(); <1.0: classmethod list_transcripts()
+        if hasattr(ytt_api, 'list'):
+            transcript_list = ytt_api.list(video_id)
+        else:
+            transcript_list = YouTubeTranscriptApi.list_transcripts(video_id)
 
         # Build language priority
         if lang:
