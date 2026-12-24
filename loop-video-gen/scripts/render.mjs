@@ -24,8 +24,10 @@ const chromiumOptions = {
   ],
 };
 
-const browserExecutable = "/usr/bin/chromium-browser";
-const ffmpegPath = path.join(process.env.HOME || "", ".local", "bin", "ffmpeg");
+// A Chromium from the system if there is one; without it Remotion downloads its own.
+const browserExecutable = ["/usr/bin/chromium-browser", "/usr/bin/chromium", "/usr/bin/google-chrome"].find((f) =>
+  fs.existsSync(f),
+);
 
 async function main() {
   const props = JSON.parse(
@@ -61,7 +63,6 @@ async function main() {
     chromiumOptions,
     browserExecutable,
     concurrency: 1,
-    ffmpegExecutable: ffmpegPath,
     onProgress: ({ progress }) => {
       const pct = Math.round(progress * 100);
       if (pct >= lastProgress + 10) {

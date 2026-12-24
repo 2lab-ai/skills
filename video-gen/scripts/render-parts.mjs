@@ -1,5 +1,6 @@
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import v8 from "node:v8";
@@ -19,8 +20,10 @@ const chromiumOptions = {
   args: ["--no-sandbox", "--disable-setuid-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--single-process", "--no-zygote"],
 };
 
-const browserExecutable = "/usr/bin/chromium-browser";
-const ffmpegPath = path.join(process.env.HOME || "", ".local", "bin", "ffmpeg");
+// A Chromium from the system if there is one; without it Remotion downloads its own.
+const browserExecutable = ["/usr/bin/chromium-browser", "/usr/bin/chromium", "/usr/bin/google-chrome"].find((f) =>
+  fs.existsSync(f),
+);
 
 async function main() {
   console.log("[render-part " + partNum + "/" + totalParts + "] Bundling...");
@@ -62,7 +65,6 @@ async function main() {
         console.log("  Part " + partNum + " rendering " + pct + "% (heap: " + heapUsed + "MB, rss: " + rss + "MB)");
       }
     },
-    ffmpegExecutable: ffmpegPath,
   });
 
   console.log("[render-part " + partNum + "/" + totalParts + "] Done\! Output: " + outputPath);

@@ -67,9 +67,13 @@ fi
 
 [[ ${#SRC_FILES[@]} -eq 0 ]] && { echo "ERROR: no images found in $INPUT" >&2; exit 1; }
 
-# Reset and repopulate public/loop-images.
-rm -rf "$PUBLIC_IMG"
+# This run's pictures and settings go into public/ and leave it again at the end, so the example stays.
+PROPS="$ROOT/public/loop-props.json"
+KEEP="$(mktemp)"
+cp "$PROPS" "$KEEP"
+trap 'cp "$KEEP" "$PROPS"; rm -f "$KEEP" "$PUBLIC_IMG"/img_*' EXIT
 mkdir -p "$PUBLIC_IMG"
+rm -f "$PUBLIC_IMG"/img_*
 
 # Build the JSON images array (relative paths under public/).
 IMAGES_JSON="["
@@ -84,7 +88,6 @@ for f in "${SRC_FILES[@]}"; do
 done
 IMAGES_JSON+="]"
 
-PROPS="$ROOT/public/loop-props.json"
 cat > "$PROPS" <<EOF
 {
   "images": $IMAGES_JSON,
