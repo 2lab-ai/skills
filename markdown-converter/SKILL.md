@@ -1,4 +1,4 @@
-﻿---
+---
 name: markdown-converter
 description: "Markitdown to Markdown: PDF, Office, HTML, data, OCR, audio, ZIP, YouTube."
 ---

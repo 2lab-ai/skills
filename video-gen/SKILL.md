@@ -1,5 +1,5 @@
 ---
-name: video
+name: video-gen
 description: >
   Remotion 기반 영상 자동 생성. video-config.json을 작성하면 TTS + 자막 + 렌더링까지 원스톱 처리.
   9개 테마(default, notion, minimal, cinematic, playful, neon, warm, nature, neural),
@@ -199,18 +199,13 @@ terminal:     cursor: block | underline | bar
 
 ## GIF 삽입
 
-### GIF 검색
-```bash
-cd ~/2lab.ai/skills/video-gen
-bash scripts/search-gif.sh "celebration" 5
-```
+`gifUrl`에 GIF 파일의 주소를 넣는다. 검색 스크립트는 없앴다: Tenor가 API를 닫았다. GIF 사이트에서 직접 찾아 `.gif`로 끝나는 주소를 복사한다.
 
-### config에서 GIF 사용
 ```json
 {
   "type": "image",
   "data": {
-    "gifUrl": "https://media.tenor.com/xxxxx/gif.gif",
+    "gifUrl": "https://example.com/celebration.gif",
     "title": "축하합니다!",
     "layout": "centered"
   }

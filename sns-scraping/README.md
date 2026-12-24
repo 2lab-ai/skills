@@ -17,7 +17,7 @@ Works **without login** using headless Chromium (patchright/playwright).
 ## As a Claude Code Skill
 
 ```bash
-claude install-skill https://github.com/2lab-ai/sns-scraping
+npx skills add 2lab-ai/skills --skill sns-scraping
 ```
 
 Then just ask:

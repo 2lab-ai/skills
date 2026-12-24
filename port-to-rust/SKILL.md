@@ -1,4 +1,9 @@
-﻿# port-to-rust — Rust 포팅 실행기 (executor)
+---
+name: port-to-rust
+description: 'Use when a reviewed plan in .claude/workflows/port-to-rust/ should be carried out phase by phase. Refuses without a plan (plan-port-to-rust writes it). Triggers: "rust 포팅 실행", "execute port-to-rust", "port to rust now".'
+---
+
+# port-to-rust — Rust 포팅 실행기 (executor)
 
 `plan-port-to-rust` 가 생성한 `.claude/workflows/port-to-rust/` 디렉토리를 읽고 실제 포팅을 phase 별로 실행한다. **계획 생성 안 한다.** plan 이 없으면 거부.
 

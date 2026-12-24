@@ -1,3 +1,8 @@
+---
+name: flowchart-diagram
+description: 'Use when a decision or process should be drawn as a minimal flowchart picture (white, black and orange, Y/N diamonds). Triggers: "다이어그램", "플로우차트", "flowchart", "순서도", "결정 트리", "decision tree".'
+---
+
 # flowchart-diagram — 미니멀 플로우차트 다이어그램
 
 미니멀 결정 플로우차트 렌더러.

@@ -75,6 +75,8 @@ Pipeline:
 # Start API server (OpenAI Whisper-compatible endpoint)
 ~/.cohere-stt-venv/bin/python ~/2lab.ai/skills/cohere-stt/scripts/transcribe_api.py --port 8787
 
+# Or keep it running: copy scripts/cohere-stt-api.service to ~/.config/systemd/user/ and enable it
+
 # Test
 curl -X POST http://localhost:8787/v1/audio/transcriptions \
   -F "file=@audio.ogg" \

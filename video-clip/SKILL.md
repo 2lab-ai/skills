@@ -1,3 +1,8 @@
+---
+name: video-clip
+description: 'Use when one or more time ranges of a YouTube video are wanted as clips, one at a time or from a JSON list. Triggers: "클립 추출", "extract clip", "video clip", "영상 자르기".'
+---
+
 # video-clip
 
 Extract clips from YouTube videos using yt-dlp + ffmpeg.

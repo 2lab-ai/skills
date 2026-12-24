@@ -1,3 +1,8 @@
+---
+name: text-cards
+description: 'Use when a text should become a square video of text cards with word-by-word highlights and a voiceover. Triggers: "텍스트카드", "text card", "텍카", "카드 영상", "textcard", "텍스트 영상".'
+---
+
 # text-cards — 텍스트 카드 영상 생성
 
 1:1 정사각형 텍스트 카드 영상. 다크 배경 + 흰 텍스트 + 단어별 하이라이트. Fish TTS female 보이스 기본.
