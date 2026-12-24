@@ -11,11 +11,7 @@ This is a **skill** (in [Anthropic skill-creator](https://github.com/anthropics/
 ### As a Claude Code Skill
 
 ```bash
-# From this repo
-claude install-skill /path/to/scraping
-
-# Or from GitHub
-claude install-skill https://github.com/2lab-ai/scraping
+npx skills add 2lab-ai/skills --skill scraping
 ```
 
 ### Prerequisites

@@ -1,4 +1,4 @@
-﻿---
+---
 name: nano-banana-pro
 description: "Nano Banana 2 / Gemini 3.1 Flash Image gen/edit: text-to-image, image-to-image, 512/1K/2K/4K, input-image workflows."
 ---

@@ -1,4 +1,9 @@
-﻿# plan-port-to-rust — Rust 포팅 계획 생성기 (planner)
+---
+name: plan-port-to-rust
+description: 'Use when a project in another language should get a plan for a port to Rust, written to .claude/workflows/port-to-rust/. Writes the plan only; port-to-rust carries it out. Triggers: "rust 로 포팅 계획", "plan port to rust", "porting plan".'
+---
+
+# plan-port-to-rust — Rust 포팅 계획 생성기 (planner)
 
 임의의 source language (zig/go/c/c++/typescript/python/...) 프로젝트를 분석해서 Rust 포팅 워크플로우 디렉토리를 생성한다. **실제 포팅은 안 한다.** 계획만 만든다. 실행은 `port-to-rust` 스킬이 한다.
 

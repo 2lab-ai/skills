@@ -1,6 +1,6 @@
 ---
 name: landing-page
-description: Use when the user asks to build or redesign a landing page, product page, launch page, marketing page, or founder/personal page — as a standalone HTML file or as a page inside an existing app or site repo. Args: the target (site, repo + path, URL path, framework, delivery URL) and an optional theme name.
+description: 'Use when the user asks to build or redesign a landing page, product page, launch page, marketing page, or founder/personal page — as a standalone HTML file or as a page inside an existing app or site repo. Args: the target (site, repo + path, URL path, framework, delivery URL) and an optional theme name.'
 ---
 
 # landing-page
