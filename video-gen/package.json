@@ -1,6 +1,7 @@
 {
   "name": "video-gen",
   "version": "1.0.0",
+  "private": true,
   "description": "Remotion-based video generation pipeline with Korean TTS",
   "type": "module",
   "scripts": {
@@ -14,16 +15,16 @@
     "generate": "bash scripts/build-video.sh"
   },
   "dependencies": {
-    "@remotion/cli": "4.0.261",
-    "@remotion/player": "4.0.261",
+    "@remotion/cli": "4.0.551",
+    "@remotion/player": "4.0.551",
     "dotenv": "^17.3.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "remotion": "4.0.261",
-    "zod": "^3.24.0"
+    "remotion": "4.0.551",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@remotion/bundler": "4.0.261",
+    "@remotion/bundler": "4.0.551",
     "@types/react": "^18.3.0",
     "tsx": "^4.19.0",
     "typescript": "^5.5.0"
