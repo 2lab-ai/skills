@@ -199,18 +199,13 @@ terminal:     cursor: block | underline | bar
 
 ## GIF 삽입
 
-### GIF 검색
-```bash
-cd ~/2lab.ai/skills/video-gen
-bash scripts/search-gif.sh "celebration" 5
-```
+`gifUrl`에 GIF 주소를 넣는다.
 
-### config에서 GIF 사용
 ```json
 {
   "type": "image",
   "data": {
-    "gifUrl": "https://media.tenor.com/xxxxx/gif.gif",
+    "gifUrl": "https://example.com/celebration.gif",
     "title": "축하합니다!",
     "layout": "centered"
   }
