@@ -199,7 +199,7 @@ terminal:     cursor: block | underline | bar
 
 ## GIF 삽입
 
-`gifUrl`에 GIF 주소를 넣는다.
+`gifUrl`에 GIF 파일의 주소를 넣는다. 검색 스크립트는 없앴다: Tenor가 API를 닫았다. GIF 사이트에서 직접 찾아 `.gif`로 끝나는 주소를 복사한다.
 
 ```json
 {
