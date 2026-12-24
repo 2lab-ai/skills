@@ -1,3 +1,8 @@
+---
+name: docent-audiobook-cat
+description: 'Use when the user wants a docent audiobook in which a cat interrupts the narrator. Builds on docent-audiobook and adds mixed-in cat sounds and reactions. Triggers: "도슨트 고양이", "cat docent", "고양이 오디오북", "냥 도슨트", "고양이 난입".'
+---
+
 # Docent Audiobook Cat Edition — 고양이 난입 도슨트 오디오북
 
 **Name:** docent-audiobook-cat

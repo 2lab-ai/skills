@@ -1,4 +1,9 @@
-﻿# link-summary — SNS 링크 딥 요약 + 음성 브리핑
+---
+name: link-summary
+description: 'Use when the user sends an X, Threads or web link to be read in full, translated, analysed, archived and reported in Korean. Triggers: an X/Twitter or Threads URL, "link-summary", "링크 요약".'
+---
+
+# link-summary — SNS 링크 딥 요약 + 음성 브리핑
 
 X(Twitter)/Threads 링크를 받으면 전체 스레드를 스크래핑하고, 번역/분석/음성 브리핑까지 원스톱으로 처리.
 

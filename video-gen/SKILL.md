@@ -1,5 +1,5 @@
 ---
-name: video
+name: video-gen
 description: >
   Remotion 기반 영상 자동 생성. video-config.json을 작성하면 TTS + 자막 + 렌더링까지 원스톱 처리.
   9개 테마(default, notion, minimal, cinematic, playful, neon, warm, nature, neural),

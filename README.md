@@ -1,27 +1,105 @@
 # 2lab.ai Skills
 
-Claude Code skills collection for autonomous task execution.
+Skills for coding agents (Claude Code and others that read `SKILL.md`): landing pages, pixel-art motion, speech, video, scraping.
+
+## Install
+
+```bash
+npx skills add 2lab-ai/skills --list                    # see them
+npx skills add 2lab-ai/skills --skill pixel-motion      # one
+npx skills add 2lab-ai/skills --skill landing-page --skill editorial-machine --skill mono-instrument   # pages
+```
+
+`landing-page` finds its themes by relative path, so install those three together.
+
+Many of the skills call each other and write their commands as `~/2lab.ai/skills/<name>/…`. For those, clone the repository to that
+place, or tell your agent where it is:
+
+```bash
+git clone https://github.com/2lab-ai/skills ~/2lab.ai/skills
+```
 
 ## Skills
 
-### 🌐 scraping
-General-purpose web scraping skill using [Scrapling](https://github.com/D4Vinci/Scrapling).
-- Coupang product search & price comparison
-- Pharmacy price scraping (Orthomol, etc.)
-- Any website with anti-bot measures
+Most of the skill texts are in Korean; agents follow them in any language. "Separate" means the skill needs something that is not
+in this repository.
 
-### 📱 sns-scraping
-Twitter/X and Threads timeline scraping with thread reconstruction.
-- Twitter: 3-phase (profile scroll → Google search → individual fetch)
-- Threads: 2-phase (profile scroll → individual fetch via og:description)
-- Thread reconstruction with 1/N labeling
-- Works without login
+### Pages and design
 
-### 🎬 video-gen
-Remotion-based video generation skill.
-- Multi-scene composition (Hero, Chat, Code, Flow, Grid, List, Stat)
-- TTS integration
-- Configurable via JSON
+| Skill | What it does | Needs |
+|---|---|---|
+| [`landing-page`](landing-page/SKILL.md) | Entry point for landing, product and launch pages; picks a theme below | the two theme folders beside it |
+| [`editorial-machine`](editorial-machine/SKILL.md) | The default page theme: warm paper, serif, one proof object | `landing-page` |
+| [`mono-instrument`](mono-instrument/SKILL.md) | A monochrome theme for developer tools, every rule backed by a source | `landing-page` |
+| [`frontend-design`](frontend-design/SKILL.md) | Direction for a distinctive interface | — |
+| [`beautiful-pdf`](beautiful-pdf/SKILL.md) | Markdown to a designed PDF report | WeasyPrint |
+| [`flowchart-diagram`](flowchart-diagram/SKILL.md) | A decision as a minimal flowchart picture | Chromium |
+
+### Pictures
+
+| Skill | What it does | Needs |
+|---|---|---|
+| [`pixel-motion`](pixel-motion/SKILL.md) | One pixel-art picture becomes many looping motions | uv |
+| [`hand-draw`](hand-draw/SKILL.md) | Hand-drawn style pictures and Korean lettering from code | Pillow |
+| [`hand-picture-draw`](hand-picture-draw/SKILL.md) | A photo becomes a pencil, ink, charcoal or watercolor drawing | uv |
+| [`nano-banana-pro`](nano-banana-pro/SKILL.md) | Make and edit images with Gemini | `GEMINI_API_KEY` |
+| [`image-gen2`](image-gen2/SKILL.md) | One prompt template, a list of subjects, many images with checks and retries | `image-gen` (separate) |
+| [`photo-restyle`](photo-restyle/SKILL.md) | New photos of a person or style from a few reference photos | `image-gen` (separate) |
+
+### Speech
+
+| Skill | What it does | Needs |
+|---|---|---|
+| [`fish-tts`](fish-tts/SKILL.md) | Text to speech in a cloned voice, and speech to text, over HTTP | a Fish TTS server (separate), your recording |
+| [`fish-audio`](fish-audio/SKILL.md) | The same voices by running Fish Speech S2 Pro directly | NVIDIA GPU, your recording |
+| [`voxcpm`](voxcpm/SKILL.md) | A voice designed from a description, or cloned, with VoxCPM2 | NVIDIA GPU |
+| [`cohere-stt`](cohere-stt/SKILL.md) | Speech to text with Cohere Transcribe | GPU |
+
+### Video
+
+| Skill | What it does | Needs |
+|---|---|---|
+| [`video-gen`](video-gen/SKILL.md) | A video from one JSON file: scenes, narration, subtitles | Node, ffmpeg |
+| [`video-pipeline`](video-pipeline/SKILL.md) | Design, voice, scene check and render in one run of video-gen | `video-gen`, `fish-tts` |
+| [`loop-video-gen`](loop-video-gen/SKILL.md) | A few pictures become a seamless sideways loop | Node |
+| [`text-cards`](text-cards/SKILL.md) | A text becomes a square video of cards with a voiceover | `fish-tts` or Edge TTS |
+| [`blog-shortform`](blog-shortform/SKILL.md) | A Korean blog post becomes a 60-second vertical video | `fish-tts`, `image-gen` (separate) |
+| [`docent-audiobook`](docent-audiobook/SKILL.md) | A book becomes a narrated video | `fish-audio`, `video-gen`, `image-gen` (separate) |
+| [`docent-audiobook-cat`](docent-audiobook-cat/SKILL.md) | The same, with a cat that interrupts | `docent-audiobook` |
+| [`yt-dub`](yt-dub/SKILL.md) | A YouTube video dubbed into Korean | GPU, `fish-tts`, Codex or Claude |
+| [`video-clip`](video-clip/SKILL.md) | Cuts time ranges out of a YouTube video | yt-dlp, ffmpeg, jq |
+| [`youtube`](youtube/SKILL.md) | The transcript of a YouTube video | Python |
+
+### Reading, writing, collecting
+
+| Skill | What it does | Needs |
+|---|---|---|
+| [`scraping`](scraping/SKILL.md) | Web pages to data, with anti-bot handling | Scrapling |
+| [`sns-scraping`](sns-scraping/SKILL.md) | X and Threads timelines, threads put back together | Scrapling |
+| [`link-summary`](link-summary/SKILL.md) | An X, Threads or web link read in full, translated, analysed and archived in Korean | `sns-scraping` |
+| [`structurize`](structurize/SKILL.md) | Any text broken into its structure without losing detail | — |
+| [`dialogue-archive`](dialogue-archive/SKILL.md) | A conversation saved word for word, edited, and as a page | — |
+| [`social-captions`](social-captions/SKILL.md) | Captions for five platforms at once | — |
+| [`release-tweets`](release-tweets/SKILL.md) | Release announcements for X and Threads | — |
+| [`markdown-converter`](markdown-converter/SKILL.md) | Office files, HTML, EPUB, audio to Markdown | uv |
+| [`notebooklm`](notebooklm/SKILL.md) | NotebookLM from the command line: sources, questions, podcasts | a Google account |
+
+### Code
+
+| Skill | What it does | Needs |
+|---|---|---|
+| [`create-cli`](create-cli/SKILL.md) | The arguments, output and errors of a command-line tool | — |
+| [`github-deep-review`](github-deep-review/SKILL.md) | A review that traces the cause before judging the fix | gh |
+| [`plan-port-to-rust`](plan-port-to-rust/SKILL.md) | A plan for porting a project to Rust | — |
+| [`port-to-rust`](port-to-rust/SKILL.md) | Carries out that plan phase by phase | `plan-port-to-rust` |
+
+A guide, not a skill: [`fold8-local-coding`](fold8-local-coding/setup.md), an offline coding agent on a Galaxy Z Fold 8 (Korean).
+
+**Voices.** No recordings ship here. The speech skills use a folder you make, `fish-tts/voices/<name>/` with `reference.mp3` and
+`reference.txt`; the default names are `female` and `male` ([how](fish-tts/SKILL.md#available-voices)). Use a voice you own or have
+permission to clone.
+
+## More about some of them
 
 ### 🧭 landing-page — **the entrypoint for landing pages**
 Start every landing/product/launch/founder page request here. It pins the target contract
@@ -65,31 +143,10 @@ each motion as a few lines of Python, and `build` writes a GIF per motion, revie
 - `build` checks what a script can check: the original pose is intact, every stored GIF drawing matches, nothing
   leaves the stage, no motion is just the picture sliding around, and the loop closes
 - Two worked rigs: a flat one-colour character (`examples/clawd`) and an outlined one (`examples/ranger`)
-- Needs only [`uv`](https://docs.astral.sh/uv/). Install: `cp -R pixel-motion ~/.claude/skills/`
+- Needs only [`uv`](https://docs.astral.sh/uv/).
 - The skill text is in Korean. The crab is Anthropic's Claude Code mascot and belongs to Anthropic; the MIT license covers the code
 
-### 📱 fold8-local-coding — offline coding agent on a Galaxy Z Fold 8 (guide, Korean)
-A setup guide, not an installable skill: [`fold8-local-coding/setup.md`](fold8-local-coding/setup.md).
-Reproduces the "pi coding agent + local Qwen4-35B-A3B on a phone in airplane mode" setup with public parts only
-(Termux + tmux + pi + llama.cpp `llama-server` + Unsloth GGUF). The original author's NPU engine is not public;
-each step is marked [확인] (in the cited docs) or [미검증] (never run on a Fold 8), with source links; includes a "원문과의 차이" table.
-
-## Installation
-
-Most skills can be installed independently:
-
-```bash
-claude install-skill https://github.com/2lab-ai/skills/scraping
-claude install-skill https://github.com/2lab-ai/skills/sns-scraping
-claude install-skill https://github.com/2lab-ai/skills/video-gen
-```
-
-**Landing pages are the exception:** `landing-page` resolves its theme assets by relative path,
-so the router and its themes must live in the **same skills directory**. Copy both directories
-together — `cp -R landing-page editorial-machine mono-instrument ~/.claude/skills/` — or clone this repository
-and point your skills directory at it. `landing-page` installed alone cannot build anything.
-
-## Prerequisites
+## Setting up Scrapling and video-gen
 
 ### scraping & sns-scraping
 ```bash

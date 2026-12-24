@@ -1,3 +1,8 @@
+---
+name: fish-audio
+description: 'Use when speech must be made in the voice of a recording by running Fish Speech S2 Pro directly on this machine. For the HTTP service use fish-tts. Triggers: "음성 클로닝", "voice clone", "fish speech", "fish audio".'
+---
+
 # Fish Audio S2 — Voice Cloning TTS Skill
 
 **Name:** fish-audio

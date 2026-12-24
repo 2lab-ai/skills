@@ -1,3 +1,8 @@
+---
+name: docent-audiobook
+description: 'Use when the user wants a book turned into a narrated video: script, cover and b-roll pictures, cloned-voice narration, subtitles. For a cat that interrupts use docent-audiobook-cat. Triggers: "도슨트", "오디오북", "책 비디오", "book docent", "책 읽어줘", "도슨트 만들어".'
+---
+
 # Docent Audiobook — 도슨트 오디오북 비디오 스킬
 
 **Name:** docent-audiobook
@@ -268,6 +273,8 @@ ffmpeg -y -i /tmp/docent/audio/BOOK${BOOK_NUM}.wav \
 # /tmp/docent/book{NN}/video-config.json
 ```
 
+시작점 = `templates/video-config-template.json` (`{…}`를 채운다).
+
 **video-config.json 구조:**
 ```json
 {
@@ -341,7 +348,8 @@ bash ~/2lab.ai/skills/video-gen/scripts/build-video.sh \
 
 ```bash
 # Fish-TTS 오디오에서 실제 자막 타이밍 추출
-python /tmp/docent/sync_subtitles.py --book {NN} --model-size medium
+python ~/2lab.ai/skills/docent-audiobook/scripts/sync_subtitles.py --book {NN} \
+  --workspace /tmp/video-gen-{timestamp}-{pid} --model-size medium
 # → tts-metadata.json 업데이트
 # → Fish-TTS MP3를 workspace/tts/에 복사
 ```
