@@ -65,7 +65,7 @@ bash scripts/make-loop.sh -i /path/to/imgdir -o out/loop.mp4 \
   --fps 30 --direction rtl
 ```
 `-i` accepts a directory OR a comma-separated list of files. The script copies
-images into `public/loop-images/`, writes `public/loop-props.json`, runs the
+images into a temporary copy of the project, writes its `loop-props.json`, runs the
 Remotion render, and prints the absolute mp4 path to stdout.
 
 ### 4. Send to the user
@@ -117,7 +117,7 @@ the horizontal-scroll loop is the guaranteed-working core.
 - `src/Root.tsx` — registers `LoopScroll`, computes durationInFrames.
 - `scripts/make-loop.sh` — CLI wrapper (collect → copy → props.json → render).
 - `scripts/render.mjs` — programmatic Remotion render (chromium flags).
-- `public/loop-props.json` — generated per run.
+- `public/loop-props.json` — the example for `npm run studio`; a render writes its own in the temporary copy.
 
 ## Spirit (ponytail)
 

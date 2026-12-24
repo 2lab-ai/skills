@@ -19,7 +19,6 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-PUBLIC_IMG="$ROOT/public/loop-images"
 
 INPUT=""
 OUT=""
@@ -67,8 +66,13 @@ fi
 
 [[ ${#SRC_FILES[@]} -eq 0 ]] && { echo "ERROR: no images found in $INPUT" >&2; exit 1; }
 
-# Reset and repopulate public/loop-images.
-rm -rf "$PUBLIC_IMG"
+# Work in a copy, so the skill's own example stays as it is and two runs do not meet.
+WORK="$(mktemp -d)"
+trap 'rm -rf "$WORK"' EXIT
+cp -R "$ROOT/src" "$ROOT/scripts" "$ROOT/package.json" "$ROOT/tsconfig.json" "$ROOT/remotion.config.ts" "$WORK/"
+[[ -d "$ROOT/node_modules" ]] || { echo "ERROR: no node_modules in $ROOT (see Environment in SKILL.md)" >&2; exit 1; }
+ln -s "$(cd "$ROOT/node_modules" && pwd -P)" "$WORK/node_modules"
+PUBLIC_IMG="$WORK/public/loop-images"
 mkdir -p "$PUBLIC_IMG"
 
 # Build the JSON images array (relative paths under public/).
@@ -84,8 +88,7 @@ for f in "${SRC_FILES[@]}"; do
 done
 IMAGES_JSON+="]"
 
-PROPS="$ROOT/public/loop-props.json"
-cat > "$PROPS" <<EOF
+cat > "$WORK/public/loop-props.json" <<EOF
 {
   "images": $IMAGES_JSON,
   "tileWidth": $TILE_WIDTH,
@@ -103,6 +106,6 @@ mkdir -p "$(dirname "$OUT")"
 OUT_ABS="$(cd "$(dirname "$OUT")" && pwd)/$(basename "$OUT")"
 
 echo "[make-loop] $idx image(s), ${WIDTH}x${HEIGHT} @ ${FPS}fps, dir=$DIRECTION" >&2
-NODE_OPTIONS='--max-old-space-size=4096' node "$ROOT/scripts/render.mjs" "$OUT_ABS" >&2
+NODE_OPTIONS='--max-old-space-size=4096' node "$WORK/scripts/render.mjs" "$OUT_ABS" >&2
 
 echo "$OUT_ABS"

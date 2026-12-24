@@ -1,6 +1,40 @@
 import { z } from "zod";
+import type { SceneType } from "./types";
 
-const SceneTypeSchema = z.enum(["hero", "list", "grid", "code", "flow", "chat", "stat"]);
+// Every scene in types.ts; the compiler objects when one is added there and not here.
+const SCENE_TYPES = {
+  hero: 0,
+  list: 0,
+  grid: 0,
+  code: 0,
+  flow: 0,
+  chat: 0,
+  stat: 0,
+  quote: 0,
+  timeline: 0,
+  comparison: 0,
+  emoji: 0,
+  image: 0,
+  bigtext: 0,
+  terminal: 0,
+  tokenPredict: 0,
+  matrixRain: 0,
+  progressBar: 0,
+  radar: 0,
+  countdown: 0,
+  map: 0,
+  callout: 0,
+  splitScreen: 0,
+  typewriter: 0,
+  pyramid: 0,
+  reveal: 0,
+  infographic: 0,
+  trainingData: 0,
+  systemPrompt: 0,
+  conversation: 0,
+  flowchart: 0,
+} satisfies Record<SceneType, 0>;
+const SceneTypeSchema = z.enum(Object.keys(SCENE_TYPES) as [SceneType, ...SceneType[]]);
 
 const StyleSchema = z.object({
   background: z.string().optional(),
