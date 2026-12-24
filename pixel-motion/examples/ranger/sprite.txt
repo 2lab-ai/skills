@@ -1,0 +1,57 @@
+cell 11x11
+split 1x1
+offset 55,22
+bg #dfe7d8
+a #22202d
+b #3d6fc4
+c #f3c39b
+d #d6483c
+e #2c4c89
+f #784727
+g #be6c56
+h #fffffa
+i #fad15d
+over E F
+over M F
+sprite
+...aaaaa...
+..addddda..
+.addddddda.
+aaaaaaaaaaa
+.acccccca..
+.achachca..
+.acccccca..
+.accgggca..
+..acccca...
+.aabbbbaa..
+ababbbbaba.
+ababbibaba.
+ababbbbaba.
+acaeeeeaca.
+.aabbbbaa..
+..abaaba...
+..aba.aba..
+..aba.aba..
+.affa.affa.
+.aaaa.aaaa.
+parts
+...TTTTT...
+..TTTTTTT..
+.TTTTTTTTT.
+TTTTTTTTTTT
+.FFFFFFFF..
+.FFEEFEFF..
+.FFFFFFFF..
+.FFFMMMFF..
+..FFFFFF...
+.LBBBBBBR..
+LLBBBBBBRR.
+LLBBBBBBRR.
+LLBBBBBBRR.
+LLBBBBBBRR.
+.LBBBBBBR..
+..111222...
+..111.222..
+..111.222..
+.1111.2222.
+.1111.2222.

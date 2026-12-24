@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>픽셀 동작 모음</title>
+<meta name="claude:search" content="A gallery that plays every looping motion made from one pixel-art picture, side by side on one screen. Click a motion to see it large, pause it and step through its drawings. Also: sprite animation viewer, pixel character motion sheet.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/* Design: ui-ux "openai" reference (one grotesque, no accent colour, square corners, opacity tiers)
+   on the sprite's own background, so the only colour on the page is the character. */
+:root{--bg:#fff;--ink:#000}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+header{display:flex;align-items:center;gap:24px;max-width:1280px;margin:0 auto;padding:14px 24px 0}
+header img{image-rendering:pixelated;flex:none;height:56px;width:auto}
+h1{font-size:28px;line-height:1.15;font-weight:600;letter-spacing:-.02em;margin:0}
+header p{margin:4px 0 0;opacity:.66;font-size:15px}
+button{font:inherit;color:inherit;background:none;border:0;border-radius:0;cursor:pointer;min-height:44px}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.solid{background:var(--ink);color:var(--bg);padding:0 20px;font-weight:600}
+.solid:hover{opacity:.85}
+#play{margin-left:auto;flex:none;min-width:104px}
+#grid{display:grid;justify-content:center;padding:0 0 12px}
+#grid button{display:block;padding:0;text-align:center}
+#grid canvas{display:block}
+#grid span{display:block;line-height:1.3;padding:0 0 6px;font-size:15px;font-weight:600;opacity:.8}
+#grid button:hover span{opacity:1;text-decoration:underline;text-underline-offset:4px}
+dialog{border:0;padding:24px;background:var(--bg);color:var(--ink);width:min(900px,100vw);max-width:100vw;max-height:100dvh;outline:1px solid color-mix(in srgb,var(--ink) 24%,transparent)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bar h2{font-size:22px;font-weight:600;margin:0 auto 0 0}
+.bar button:not(.solid){padding:0 14px;outline-offset:0;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 30%,transparent)}
+#big{display:block;margin:16px auto}
+#strip{display:flex;flex-wrap:wrap;gap:4px}
+#strip button{padding:0 0 4px;font-size:13px;opacity:.6;font-variant-numeric:tabular-nums}
+#strip button[aria-current=true]{opacity:1;box-shadow:inset 0 -3px 0 var(--ink)}
+#strip canvas{display:block}
+@media(max-width:600px){header{gap:12px;padding:16px 16px 0}header img{height:44px}h1{font-size:19px}header p{display:none}#play{min-width:0;padding:0 14px}#grid span{padding-bottom:14px}dialog{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+  <img id="src" alt="원본 그림">
+  <div><h1 id="title"></h1><p>동작을 누르면 크게 보고 한 장씩 넘겨 볼 수 있습니다.</p></div>
+  <button class="solid" id="play"></button>
+</header>
+<main id="grid"></main>
+<dialog id="view" aria-labelledby="name">
+  <div class="bar"><h2 id="name"></h2><button id="prev">이전 장</button><button id="next">다음 장</button><button class="solid" id="close">닫기</button></div>
+  <canvas id="big"></canvas>
+  <div id="strip"></div>
+</dialog>
+<script>
+{
+const D = /*DATA*/null;
+const $ = id => document.getElementById(id), root = document.documentElement;
+const [pw0, ph0] = D.px, dpr = Math.max(1, window.devicePixelRatio || 1);
+const bg = D.bg || '#ffffff', rgb = [1, 3, 5].map(i => parseInt(bg.slice(i, i + 2), 16));
+root.style.setProperty('--bg', bg);
+root.style.setProperty('--ink', rgb[0] * .3 + rgb[1] * .59 + rgb[2] * .11 < 128 ? '#ffffff' : '#000000');
+$('src').src = D.source;
+$('title').textContent = `그림 한 장으로 만든 동작 ${D.motions.length}가지`;
+
+// Every pixel gets the same whole number of screen pixels; the canvas is sized to fit that, not the reverse.
+function fit(canvas, cssWidth) {
+  const pw = Math.max(1, Math.floor(cssWidth * dpr / D.w)), ph = Math.max(1, Math.round(pw * ph0 / pw0));
+  canvas.width = pw * D.w; canvas.height = ph * D.h;
+  canvas.style.width = canvas.width / dpr + 'px'; canvas.style.height = canvas.height / dpr + 'px';
+}
+function draw(canvas, m, i) {
+  const g = canvas.getContext('2d');
+  g.imageSmoothingEnabled = false;
+  g.clearRect(0, 0, canvas.width, canvas.height);
+  g.drawImage(m.img, i * D.w, 0, D.w, D.h, 0, 0, canvas.width, canvas.height);
+}
+
+let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, clock = 0, last = 0, open = null, shown = -1;
+const at = m => { let t = clock % m.total, i = 0; while (t >= m.ms[i]) t -= m.ms[i++]; return i; };
+
+for (const m of D.motions) {
+  m.total = m.ms.reduce((a, b) => a + b, 0);
+  m.img = new Image(); m.img.src = m.sheet;
+  const b = document.createElement('button'), label = document.createElement('span');
+  m.canvas = document.createElement('canvas');
+  label.textContent = m.title;
+  b.append(m.canvas, label); b.onclick = () => show(m);
+  m.button = b;
+}
+function layout() {
+  const wide = Math.min(root.clientWidth, 1360), cols = wide >= 1000 ? 4 : wide >= 640 ? 3 : 2;
+  for (const m of D.motions) { fit(m.canvas, wide / cols); m.drawn = -1; }
+  $('grid').style.gridTemplateColumns = `repeat(${cols}, max-content)`;
+  if (open) { fit($('big'), Math.min(root.clientWidth - 48, 640)); shown = -1; }
+}
+function show(m) {
+  open = m; $('name').textContent = m.title; $('strip').replaceChildren();
+  m.ms.forEach((ms, i) => {
+    const b = document.createElement('button'), c = document.createElement('canvas');
+    fit(c, D.w * Math.ceil(dpr) / dpr); draw(c, m, i);
+    b.append(c, `${ms / 1000}초`); b.onclick = () => go(i);
+    $('strip').append(b);
+  });
+  $('view').showModal(); layout();
+}
+function go(i) {                                     // stop on drawing i of the open motion
+  setPlaying(false);
+  i = (i + open.ms.length) % open.ms.length;
+  clock = open.ms.slice(0, i).reduce((a, b) => a + b, 0);
+}
+function setPlaying(p) { playing = p; $('play').textContent = p ? '멈추기' : '움직이기'; }
+$('play').onclick = () => setPlaying(!playing);
+$('prev').onclick = () => go(at(open) - 1);
+$('next').onclick = () => go(at(open) + 1);
+$('close').onclick = () => $('view').close();
+$('view').onclose = () => { open = null; setPlaying(!matchMedia('(prefers-reduced-motion: reduce)').matches); };
+$('view').onclick = e => { if (e.target === $('view')) $('view').close(); };
+addEventListener('keydown', e => {
+  if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); setPlaying(!playing); }
+  if (open && e.key === 'ArrowLeft') go(at(open) - 1);
+  if (open && e.key === 'ArrowRight') go(at(open) + 1);
+});
+addEventListener('resize', layout);
+
+function tick(now) {
+  if (playing) clock += Math.min(now - last, 250);
+  last = now;
+  for (const m of D.motions) {
+    const i = at(m);
+    if (m.img.complete && i !== m.drawn) { draw(m.canvas, m, i); m.drawn = i; }
+  }
+  if (open && at(open) !== shown) {
+    shown = at(open); draw($('big'), open, shown);
+    [...$('strip').children].forEach((b, i) => b.setAttribute('aria-current', i === shown));
+  }
+  requestAnimationFrame(tick);
+}
+// Nothing can be clicked before every sheet is decoded, or it would open on empty drawings.
+Promise.allSettled(D.motions.map(m => m.img.decode())).then(() => {
+  $('grid').append(...D.motions.map(m => m.button));
+  setPlaying(playing); layout(); requestAnimationFrame(tick);
+});
+}
+</script>
+</body>
+</html>

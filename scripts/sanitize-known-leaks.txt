@@ -1,0 +1,2 @@
+# Known leaks for the Sanitize Gate (scripts/sanitize-scan.sh). Stays empty: a published hit is fixed by
+# rewriting the commit, never by listing it here.

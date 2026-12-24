@@ -1,0 +1,30 @@
+node_modules
+node_modules.ci2/
+out/
+tts/
+media/
+*.pyc
+__pycache__/
+.env
+*.json.bak
+tweets.json
+posts.json
+timeline.md
+
+.claude/
+
+# recordings are yours: they stay on your machine
+fish-tts/voices/
+fish-tts/output/
+cohere-stt/output/
+
+# video-gen — all intermediate/generated files
+video-gen/video-config.json
+video-gen/public/render-config.json
+video-gen/public/tts-metadata.json
+video-gen/public/tts
+video-gen/public/media
+video-gen/out
+video-gen/configs/
+
+.worktrees/

@@ -1,0 +1,20 @@
+cell 4x9
+split 2x4
+offset 4,8
+bg #17191d
+a #d77757
+b #000000
+over E A
+over F A
+sprite
+..aaaaaaaaaaaaa..
+..aabaaaaaaabaa..
+aaaaaaaaaaaaaaaaa
+..aaaaaaaaaaaaa..
+..a.a.......a.a..
+parts
+..AAAAAAAAAAAAA..
+..AAEAAAAAAAFAA..
+LLAAAAAAAAAAAAARR
+..AAAAAAAAAAAAA..
+..1.2.......3.4..

@@ -1,0 +1,50 @@
+title: "Ship it today?"
+theme: "minimal"
+fps: 30
+width: 1080
+height: 1920
+voices:
+  narrator: "female"
+
+script:
+  - speaker: "narrator"
+    scene: "flowchart"
+    text: "오늘 내보내도 될까? 이걸로 정해보자. 먼저, 테스트는 통과했어? 응. 되돌릴 수 있어? 응, 있어. 혹시 금요일 밤이야? 아니. 그러면 답은 나왔어. 내보내자."
+    data:
+      title: "Ship it today?"
+      width: 860
+      height: 1180
+      rules: true
+      boxes:
+        - { id: "q1", x: 300, y: 110, w: 260, h: 58, text: "Are the tests green?", style: "question", font_size: 20 }
+        - { id: "fix", x: 40, y: 240, w: 180, h: 56, text: "Fix them first", style: "action", font_size: 20 }
+        - { id: "q2", x: 300, y: 390, w: 260, h: 58, text: "Can you undo it?", style: "question", font_size: 20 }
+        - { id: "plan", x: 40, y: 520, w: 180, h: 56, text: "Write the undo", style: "action", font_size: 20 }
+        - { id: "q3", x: 300, y: 670, w: 260, h: 58, text: "Is it Friday night?", style: "question", font_size: 20 }
+        - { id: "wait", x: 640, y: 800, w: 180, h: 56, text: "Go home", style: "action", font_size: 20 }
+        - { id: "ship", x: 330, y: 950, w: 200, h: 56, text: "Ship it", style: "action" }
+      diamonds:
+        - { id: "d1n", x: 130, y: 190, label: "N" }
+        - { id: "d1y", x: 430, y: 280, label: "Y" }
+        - { id: "d2n", x: 130, y: 470, label: "N" }
+        - { id: "d2y", x: 430, y: 560, label: "Y" }
+        - { id: "d3y", x: 730, y: 750, label: "Y" }
+        - { id: "d3n", x: 430, y: 840, label: "N" }
+      edges:
+        - { id: "e1n", points: [[300, 139], [130, 139], [130, 174]], color: "black" }
+        - { id: "e1n2", points: [[130, 206], [130, 240]], color: "black" }
+        - { id: "e1y", points: [[430, 168], [430, 264]], color: "orange" }
+        - { id: "e1y2", points: [[430, 296], [430, 390]], color: "orange" }
+        - { id: "e2n", points: [[300, 419], [130, 419], [130, 454]], color: "black" }
+        - { id: "e2n2", points: [[130, 486], [130, 520]], color: "black" }
+        - { id: "e2y", points: [[430, 448], [430, 544]], color: "orange" }
+        - { id: "e2y2", points: [[430, 576], [430, 670]], color: "orange" }
+        - { id: "e3y", points: [[560, 699], [730, 699], [730, 734]], color: "orange" }
+        - { id: "e3y2", points: [[730, 766], [730, 800]], color: "orange" }
+        - { id: "e3n", points: [[430, 728], [430, 824]], color: "black" }
+        - { id: "e3n2", points: [[430, 856], [430, 950]], color: "black" }
+      path:
+        - { box: "q1", choice: "Y", diamonds: ["d1y"], edges: ["e1y", "e1y2"] }
+        - { box: "q2", choice: "Y", diamonds: ["d2y"], edges: ["e2y", "e2y2"] }
+        - { box: "q3", choice: "N", diamonds: ["d3n"], edges: ["e3n", "e3n2"] }
+        - { result: "ship" }
