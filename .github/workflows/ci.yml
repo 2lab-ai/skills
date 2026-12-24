@@ -27,12 +27,12 @@ jobs:
       - name: Every skill's own tests
         run: |
           status=0
-          for test in */tests/test_*.py; do
+          for test in plugins/*/skills/*/tests/test_*.py; do
             echo "== $test"
             uv run "$test" || status=1
           done
           exit $status
       - name: Every Python and shell script parses
         run: |
-          git ls-files -z '*.py' | xargs -0 uv run --no-project python -c 'import ast, sys; [ast.parse(open(f, encoding="utf-8").read(), f) for f in sys.argv[1:]]'
-          git ls-files -z '*.sh' | xargs -0 -n1 bash -n
+          git ls-files -z '*.py' ':!obsoleted' | xargs -0 uv run --no-project python -c 'import ast, sys; [ast.parse(open(f, encoding="utf-8").read(), f) for f in sys.argv[1:]]'
+          git ls-files -z '*.sh' ':!obsoleted' | xargs -0 -n1 bash -n
