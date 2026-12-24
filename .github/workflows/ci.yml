@@ -32,7 +32,7 @@ jobs:
             uv run "$test" || status=1
           done
           exit $status
-      - name: Every script parses
+      - name: Every Python and shell script parses
         run: |
           git ls-files -z '*.py' | xargs -0 uv run --no-project python -c 'import ast, sys; [ast.parse(open(f, encoding="utf-8").read(), f) for f in sys.argv[1:]]'
           git ls-files -z '*.sh' | xargs -0 -n1 bash -n

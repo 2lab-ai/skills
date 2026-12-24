@@ -57,6 +57,12 @@ class Documents(unittest.TestCase):
                 with self.subTest(file=f, path=path):
                     self.assertTrue((ROOT / path).is_file() or path.split("/")[0] in OUTSIDE)
 
+    def test_scripts_named_from_the_skill_folder_exist(self):
+        for skill in SKILLS:
+            for path in re.findall(r"(?<![\w./~$}-])(?:\./)?(scripts/[\w./-]+\.(?:py|sh|mjs|ts))", read(f"{skill}/SKILL.md")):
+                with self.subTest(skill=skill, path=path):
+                    self.assertTrue((ROOT / skill / path).is_file())
+
     def test_relative_links_resolve(self):
         for f in (f for f in FILES if f.endswith(".md")):
             text = re.sub(r"```.*?```", "", read(f), flags=re.S)
@@ -68,13 +74,17 @@ class Documents(unittest.TestCase):
 
 
 class Publishing(unittest.TestCase):
-    def test_no_voice_recordings(self):
-        self.assertEqual([f for f in FILES if f.startswith(("fish-tts/voices/", "cohere-stt/output/"))], [])
+    def test_the_only_sounds_are_the_cats(self):
+        sounds = [f for f in FILES if re.search(r"\.(mp3|wav|m4a|ogg|opus|flac|aac)$", f, re.I)]
+        self.assertEqual([f for f in sounds if not f.startswith("docent-audiobook-cat/assets/cat-sounds/")], [])
 
     def test_no_home_path_of_a_person(self):
-        for f in TEXT:
+        for f in FILES:
+            data = (ROOT / f).read_bytes()
+            if b"\0" in data[:8000] or f == "tests/test_repo.py":
+                continue
             with self.subTest(file=f):
-                self.assertNotRegex(read(f), r"/(home|Users)/(?!user\b|you\b|runner\b|<)[a-z]")
+                self.assertNotRegex(data.decode("utf-8"), r"(?i)/(home|Users)/(?!(user|you|runner)\b)[a-z0-9]")
 
 
 if __name__ == "__main__":

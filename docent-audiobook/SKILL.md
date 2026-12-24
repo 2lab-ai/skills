@@ -1,6 +1,6 @@
 ---
 name: docent-audiobook
-description: 'Use when the user wants a book turned into a narrated video: script, cover and b-roll pictures, cloned-voice narration, subtitles. Triggers: "도슨트", "오디오북", "책 비디오", "book docent", "책 읽어줘", "도슨트 만들어".'
+description: 'Use when the user wants a book turned into a narrated video: script, cover and b-roll pictures, cloned-voice narration, subtitles. For a cat that interrupts use docent-audiobook-cat. Triggers: "도슨트", "오디오북", "책 비디오", "book docent", "책 읽어줘", "도슨트 만들어".'
 ---
 
 # Docent Audiobook — 도슨트 오디오북 비디오 스킬
