@@ -11,7 +11,7 @@ In Claude Code:
 /plugin install 2lab@2lab-skills
 ```
 
-From a shell, without downloading the retired skills (about 95 MB):
+From a shell, without the retired skills (3 MB on disk instead of 183 MB):
 
 ```bash
 claude plugin marketplace add 2lab-ai/skills --sparse .claude-plugin plugins
