@@ -11,6 +11,7 @@ Before a pull request:
 
 ```bash
 uv run tests/test_repo.py
+for test in */tests/test_*.py; do uv run "$test"; done
 ```
 
 By contributing you agree that your contribution is licensed under the MIT license of this repository.
