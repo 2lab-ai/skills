@@ -24,6 +24,13 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: The collection (headers, README, links, no recordings)
         run: uv run tests/test_repo.py
+      - name: Claude Code accepts and installs the plugin
+        run: |
+          npm install --global --no-fund --no-audit @anthropic-ai/claude-code@2.1.357
+          claude plugin validate .
+          claude plugin marketplace add "$PWD"
+          claude plugin install 2lab@2lab-skills
+          claude plugin list | grep -A4 '2lab@2lab-skills' | grep -q enabled
       - name: Every skill's own tests
         run: |
           status=0

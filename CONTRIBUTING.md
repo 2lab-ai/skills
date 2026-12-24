@@ -11,7 +11,8 @@ Before a pull request:
 
 ```bash
 uv run tests/test_repo.py
-for test in plugins/2lab/skills/*/tests/test_*.py; do uv run "$test"; done
+for test in plugins/*/skills/*/tests/test_*.py; do uv run "$test" || break; done
+claude plugin validate .
 ```
 
 By contributing you agree that your contribution is licensed under the MIT license of this repository.

@@ -48,7 +48,9 @@ class Skills(unittest.TestCase):
         self.assertEqual(set(ACTIVE.values()) & set(RETIRED.values()), set())
 
     def test_the_marketplace_offers_every_plugin_folder(self):
-        listed = {p["source"]: p["name"] for p in json.loads(read(".claude-plugin/marketplace.json"))["plugins"]}
+        plugins = json.loads(read(".claude-plugin/marketplace.json"))["plugins"]
+        listed = {p["source"]: p["name"] for p in plugins}
+        self.assertEqual(len(listed), len(plugins), "a plugin folder is listed twice")
         folders = {f"./{f.rsplit('/', 2)[0]}": json.loads(read(f))["name"] for f in FILES
                    if re.fullmatch(r"plugins/[^/]+/\.claude-plugin/plugin\.json", f)}
         self.assertEqual(listed, folders)
@@ -64,7 +66,7 @@ class Skills(unittest.TestCase):
 class Documents(unittest.TestCase):
     def test_named_skill_folders_exist(self):
         for f in TEXT:
-            for name in re.findall(r"2lab\.ai/skills/((?:obsoleted/)?[a-z0-9][a-z0-9_-]*)", read(f)):
+            for name in re.findall(r"2lab\.ai/skills/((?:obsoleted/|plugins/[a-z0-9-]+/skills/)?[a-z0-9][a-z0-9_-]*)", read(f)):
                 with self.subTest(file=f, name=name):
                     self.assertTrue((ROOT / name).is_dir() or name in OUTSIDE)
 
