@@ -1,3 +1,8 @@
+---
+name: voxcpm
+description: 'Use when speech should be made on this machine with VoxCPM2: a voice designed from a description, or cloned from a short sample. Triggers: "voxcpm", "voice design", "목소리 설계", "로컬 TTS".'
+---
+
 # voxcpm — VoxCPM2 로컬 TTS (Voice Design + Cloning, 48kHz)
 
 OpenBMB VoxCPM2 (2B, tokenizer-free diffusion-AR TTS, 30개 언어, 48kHz studio). 로컬 RTX 4090에서 직접 추론.

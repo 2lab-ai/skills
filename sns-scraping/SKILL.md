@@ -1,5 +1,5 @@
 ---
-name: sns-scrape
+name: sns-scraping
 description: >
   SNS thread scraping and timeline extraction skill for Twitter/X and Threads.
   Use this skill when the user wants to scrape someone's Twitter/X timeline,
@@ -45,7 +45,7 @@ Scrape the user's profile page with patchright (playwright fork) and scroll to c
 **Use for:** Quick overview, finding recent tweet IDs, checking if user is active.
 
 ```python
-# See scripts/twitter_profile_scroll.py
+# See scripts/twitter_scrape.py
 from patchright.async_api import async_playwright
 # Navigate to https://x.com/{username}
 # Wait for article elements

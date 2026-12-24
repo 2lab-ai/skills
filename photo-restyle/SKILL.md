@@ -1,6 +1,6 @@
 ---
 name: photo-restyle
-description: AI 사진 작가 에이전트 — 사용자가 레퍼런스 사진 몇 장을 주면 그 인물/스타일을 학습(in-context)해, 원하는 컨셉(배경/포즈/의상/구도)으로 새 사진을 생성한다. 엔진은 image-gen 스킬(Codex OAuth, image-to-image). 트리거: "이런 사진 만들어줘", "내 사진으로 컨셉 사진", "사진 작가", "레퍼런스 사진 주면", photo-restyle.
+description: 'AI 사진 작가 에이전트 — 사용자가 레퍼런스 사진 몇 장을 주면 그 인물/스타일을 학습(in-context)해, 원하는 컨셉(배경/포즈/의상/구도)으로 새 사진을 생성한다. 엔진은 image-gen 스킬(Codex OAuth, image-to-image). 트리거: "이런 사진 만들어줘", "내 사진으로 컨셉 사진", "사진 작가", "레퍼런스 사진 주면", photo-restyle.'
 version: 1.0.0
 author: 2lab.ai
 license: MIT
@@ -15,7 +15,7 @@ metadata:
 레퍼런스 사진을 받아 **그 인물/피사체를 유지한 채** 새로운 컨셉으로 사진을 생성한다.
 파인튜닝이 아니라 **in-context image-to-image** (레퍼런스를 입력 이미지로 함께 보냄).
 
-엔진: [`image-gen`](../image-gen/SKILL.md) 스킬의 `gen_image.py` (Codex/ChatGPT OAuth, API 키 불필요).
+엔진: `image-gen` 스킬(이 저장소에 없음, `IMAGE_GEN_SCRIPT`로 위치 지정)의 `gen_image.py` (Codex/ChatGPT OAuth, API 키 불필요).
 이 스킬은 그 위에 **(1) 레퍼런스 분석 → (2) 컨셉 인터뷰 → (3) 프롬프트 합성 → (4) 생성 → (5) 전송**
 워크플로우를 얹은 것이다.
 

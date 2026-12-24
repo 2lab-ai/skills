@@ -1,3 +1,8 @@
+---
+name: fish-tts
+description: 'Use when text should become speech, or speech should become Korean text, through the soma-voice HTTP service (Fish Audio Drama 3 or S2 Pro, Cohere STT). Triggers: "TTS", "음성 생성", "말해줘", "fish-tts", "soma-voice", "STT", "받아쓰기".'
+---
+
 # fish-tts — Voice Cloning TTS + STT over HTTP
 
 Fish Audio **Drama 3** (default) or **S2 Pro** voice-cloning TTS + Cohere STT, behind one HTTP server on a machine with a GPU.
@@ -300,6 +305,16 @@ Constraints (Python path):
 - Text prefix `<|speaker:0|>` required
 - Output is WAV (44.1kHz mono) — convert: `ffmpeg -i out.wav -b:a 192k out.mp3`
 - First run loads model (~45s)
+
+---
+
+## Check a take for the S2 Pro glitch
+
+S2 Pro sometimes ends a take with a gap and then a burst of sound. This finds such files:
+
+```bash
+uv run --with numpy python ~/2lab.ai/skills/fish-tts/detect_glitch.py out.wav   # or a folder of .wav files
+```
 
 ---
 

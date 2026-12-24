@@ -1,4 +1,4 @@
-﻿---
+---
 name: release-tweets
 description: Draft, validate, copy, or post concise X/Twitter or Threads release announcements from changelogs, tags, release notes, npm/appcast state, and shipped artifacts.
 ---
