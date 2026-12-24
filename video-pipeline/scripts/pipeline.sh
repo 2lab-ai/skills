@@ -118,7 +118,7 @@ CONFIG_JSON="$WORKSPACE/video-config.json"
 info "Workspace: $WORKSPACE"
 info "Parsing script + generating TTS..."
 
-python3 "$WORKSPACE/scripts/parse-script.py" \
+python3 "$VIDEO_GEN_DIR/scripts/parse-script.py" \
   "$YAML_FILE" "$TTS_DIR" --config-out "$CONFIG_JSON"
 
 if [ ! -f "$CONFIG_JSON" ]; then
