@@ -89,7 +89,7 @@ CONFIG_JSON="$WORKSPACE/video-config.json"
 
 # ── Step 1/3: Parse YAML + Fish-TTS ────────────────────────
 info "Step 1/3: Parsing script + generating Fish-TTS audio..."
-python3 "$WORKSPACE/scripts/parse-script.py" \
+python3 "$SKILL_DIR/scripts/parse-script.py" \
   "$YAML_FILE" "$TTS_DIR" --config-out "$CONFIG_JSON"
 echo ""
 
